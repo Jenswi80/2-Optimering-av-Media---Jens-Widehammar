@@ -1,0 +1,202 @@
+/* Importera typsnitt */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap");
+
+@font-face {
+  font-family: Raleway;
+  src: url("fonts/raleway.woff") format("woff"),
+    url("fonts/raleway.woff2") format("woff2");
+}
+
+/* Variabler */
+:root {
+  --colDarkStripe: hsl(219, 46%, 17%);
+  --colLink: hsl(225, 95%, 85%);
+  --colBlack: #000;
+  --colWhite: #fff;
+  --spaceMini: 0.625rem;
+  --spaceSmall: 1rem;
+  --spaceMedium: 5rem;
+  --spaceLarge: 7.5rem;
+  --sizeContent: 68.75rem;
+}
+
+/* Grundinställningar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+h2,
+h3 {
+  font-family: Raleway, sans-serif;
+  font-weight: bold;
+  padding-bottom: var(--spaceMini);
+}
+
+p {
+  padding-bottom: var(--spaceSmall);
+}
+
+.darkStripe {
+  background-color: var(--colDarkStripe);
+  color: var(--colWhite);
+}
+
+.innerContainer {
+  margin: 0 auto;
+  width: var(--sizeContent);
+}
+
+video {
+  width: 100%;
+}
+
+/* Header och navigation */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--spaceMedium);
+  padding: var(--spaceSmall) 0;
+}
+
+nav a {
+  color: var(--colWhite);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0 var(--spaceSmall);
+  height: var(--spaceMedium);
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: var(--colDarkStripe);
+  background-color: var(--colWhite);
+}
+
+/* Kortlayout */
+.cards {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spaceLarge) 0;
+  column-gap: 2rem;
+}
+
+.cards div {
+  border: thin solid var(--colDarkStripe);
+  border-radius: var(--spaceMini);
+  padding: var(--spaceSmall);
+}
+
+.profile-pic {
+  background: url(images/profile.png);
+  background-size: cover;
+  border-radius: 50%;
+  margin: 0 auto;
+  width: 12.5rem;
+  height: 12.5rem;
+}
+
+/* Huvudinnehåll */
+main {
+  padding: var(--spaceLarge) 0;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--spaceLarge);
+}
+
+.textarea {
+  width: 70%;
+  padding-left: var(--spaceMedium);
+}
+
+.imagearea {
+  background: url(images/flower.jpg);
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 30%;
+  height: auto;
+}
+
+/* Ljudsektion */
+.audio {
+  padding: var(--spaceLarge) 0;
+}
+
+.audio audio {
+  padding-top: var(--spaceSmall);
+  width: 100%;
+}
+
+/* Nyhetsbrevsformulär */
+.newsletter {
+  padding: var(--spaceLarge) 0;
+}
+
+.newsletter input,
+.newsletter button {
+  font-family: "Open Sans", sans-serif;
+  font-size: 1.1rem;
+  width: 80%;
+  padding: 1rem 2rem;
+  margin: 0.3125rem auto;
+  display: block;
+}
+
+.finally {
+  padding: var(--spaceLarge) 0;
+}
+
+/* Footer */
+footer {
+  padding-top: var(--spaceLarge);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--spaceSmall);
+}
+
+/* Responsiv design */
+@media (max-width: 1100px) {
+  .innerContainer {
+    width: 100%;
+    padding: 5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .cards {
+    flex-direction: column;
+  }
+  .cards div {
+    margin-bottom: 5rem;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  footer div {
+    width: 48%;
+  }
+}
+
+@media (max-width: 600px) {
+  .imagearea {
+    display: none;
+    width: 0;
+  }
+  .textarea {
+    width: 100%;
+  }
+  .innerContainer {
+    padding: 1rem;
+  }
+}
